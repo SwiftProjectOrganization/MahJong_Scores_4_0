@@ -147,6 +147,7 @@ extension CompleteAmericanGameView {
                                   tournament.players![lastTileSource.rawValue],
                                   tournament.windPlayerContinuesOnWin ?? false)
     focusedField = false
+    print(tournament)
     dismiss()
   }
 }
@@ -158,7 +159,7 @@ func updateAmericanTournamentScore(_ tournament: Tournament,
                                    _ lastTileSource: String,
                                    _ windPlayerContinuesOnWin: Bool) {
   var score = gameWinnerScore
-  if jokersPresent == 1 {
+  if jokersPresent == 1 && gameWinnerScore != 50 && gameWinnerScore != 75 {
     score *= 2
   }
   if gameWinnerName == lastTileSource {
