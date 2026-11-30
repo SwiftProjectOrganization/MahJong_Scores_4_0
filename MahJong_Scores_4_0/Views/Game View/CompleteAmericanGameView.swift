@@ -129,6 +129,7 @@ extension CompleteAmericanGameView {
       tournament.updateTournamentStatus()
     }
     focusedField = false
+    print(tournament)
     dismiss()
   }
 }
@@ -147,7 +148,6 @@ extension CompleteAmericanGameView {
                                   tournament.players![lastTileSource.rawValue],
                                   tournament.windPlayerContinuesOnWin ?? false)
     focusedField = false
-    print(tournament)
     dismiss()
   }
 }
