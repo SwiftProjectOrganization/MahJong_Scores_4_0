@@ -18,6 +18,7 @@ func printTournament(_ tournament: Tournament) {
   print("Wind players:              \(tournament.windPlayer!)")
   print("Current wind:              \(tournament.currentWind!)")
   print("Schedule item:             \(tournament.scheduleItem)")
+  print("Number of rounds:          \(tournament.numberOfRounds ?? 1)")
   print("Winds to players:          \(tournament.windsToPlayersInGame!)")
   print("Players to winds:          \(tournament.playersToWindsInGame!)")
   print("Player game scores:        \(tournament.pgScore!)")

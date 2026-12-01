@@ -295,6 +295,7 @@ struct SyncTournamentView: View {
       tournament.startDate = tournamentDTO.startDate
       tournament.windPlayerContinuesOnWin = tournamentDTO.windPlayerContinuesOnWin
       tournament.windPlayerContinuesOnDraw = tournamentDTO.windPlayerContinuesOnDraw
+      tournament.numberOfRounds = tournamentDTO.numberOfRounds
       tournament.scheduleItem = tournamentDTO.scheduleItem
       tournament.lastGame = tournamentDTO.lastGame
       tournament.windPlayer = tournamentDTO.windPlayer

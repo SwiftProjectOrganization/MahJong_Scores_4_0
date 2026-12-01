@@ -20,6 +20,7 @@ struct AddTournamentView {
   @AppStorage("ruleSet") private var ruleSet: String = "Traditional"
   @AppStorage("windPlayerContinuesOnWin") private var windPlayerContinuesOnWin: Bool = false
   @AppStorage("windPlayerContinuesOnDraw") private var windPlayerContinuesOnDraw: Bool = false
+  @AppStorage("numberOfRounds") private var numberOfRounds: Int = 1
   @Environment(\.scenePhase) private var scenePhase
   @FocusState private var focusedField
   @Environment(\.dismiss) private var dismiss
@@ -63,6 +64,12 @@ extension AddTournamentView: View {
         VStack {
           Toggle("Wind player continues on win", isOn: $windPlayerContinuesOnWin)
           Toggle("Wind player continues on draw", isOn: $windPlayerContinuesOnDraw)
+          Picker("Number of rounds", selection: $numberOfRounds) {
+            Text("East only").tag(1)
+            Text("East & South").tag(2)
+            Text("All winds").tag(4)
+          }
+          .pickerStyle(.segmented)
         }
         .font(.title)
         .padding(.horizontal, 40)
@@ -113,6 +120,7 @@ extension AddTournamentView {
     tournament.rotateClockwise = (selectedRotation == RotateClockwiseType.clockwise ? true : false)
     tournament.windPlayerContinuesOnWin = selectedRuleSet == .american && windPlayerContinuesOnWin
     tournament.windPlayerContinuesOnDraw = selectedRuleSet == .american && windPlayerContinuesOnDraw
+    tournament.numberOfRounds = selectedRuleSet == .american ? numberOfRounds : 4
     
     let tmp2 = tournament.lastGame! + 1
     tournament.lastGame! = tmp2

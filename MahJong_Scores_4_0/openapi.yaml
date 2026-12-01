@@ -136,6 +136,8 @@ components:
           type: boolean
         windPlayerContinuesOnDraw:
           type: boolean
+        numberOfRounds:
+          type: integer
         scheduleItem:
           type: integer
         lastGame:

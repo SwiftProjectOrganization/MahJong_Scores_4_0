@@ -29,6 +29,7 @@ public struct TournamentDTO: Codable, Identifiable {
     var startDate: String?
     var windPlayerContinuesOnWin: Bool?
     var windPlayerContinuesOnDraw: Bool?
+    var numberOfRounds: Int?
 
     // Tournament wide values
     var scheduleItem: Int
@@ -60,7 +61,7 @@ public struct TournamentDTO: Codable, Identifiable {
     
     enum CodingKeys: String, CodingKey {
         case id, rotateClockwise, ruleSet, startDate
-        case windPlayerContinuesOnWin, windPlayerContinuesOnDraw
+        case windPlayerContinuesOnWin, windPlayerContinuesOnDraw, numberOfRounds
         case scheduleItem, lastGame
         case fpName, spName, tpName, lpName
         case windPlayer, currentWind, players, winds, gameWinnerName
@@ -79,6 +80,7 @@ extension Tournament {
             startDate: self.startDate,
             windPlayerContinuesOnWin: self.windPlayerContinuesOnWin,
             windPlayerContinuesOnDraw: self.windPlayerContinuesOnDraw,
+            numberOfRounds: self.numberOfRounds,
             scheduleItem: self.scheduleItem,
             lastGame: self.lastGame,
             fpName: self.fpName,

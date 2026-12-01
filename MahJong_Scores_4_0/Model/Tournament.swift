@@ -20,6 +20,7 @@ public class Tournament {
   var startDate: String?
   var windPlayerContinuesOnWin: Bool?
   var windPlayerContinuesOnDraw: Bool?
+  var numberOfRounds: Int?
 
   // Tournament wide values
   var scheduleItem: Int = 0
@@ -71,6 +72,7 @@ public class Tournament {
     self.ruleSet = "INTERNATIONAL"
     self.windPlayerContinuesOnWin = false
     self.windPlayerContinuesOnDraw = false
+    self.numberOfRounds = 1
     self.startDate = dateToString()
     self.lastGame = -1
     self.fpName = fpName
@@ -105,7 +107,13 @@ extension Tournament {
       guard ruleSet == RuleSetType.american.description else { return nil }
       let onWin = (windPlayerContinuesOnWin ?? false) ? "stays" : "rotates"
       let onDraw = (windPlayerContinuesOnDraw ?? false) ? "stays" : "rotates"
-      return "East \(onWin) on win, \(onDraw) on draw"
+      let rounds = numberOfRounds ?? 1
+      return "\(rounds) \(rounds == 1 ? "round" : "rounds"), East \(onWin) on win, \(onDraw) on draw"
+    }
+
+    /// Number of hands in the tournament: 16 for Traditional, 4 per round otherwise.
+    var scheduleLength: Int {
+      ruleSet == "Traditional" ? 16 : 4 * (numberOfRounds ?? 1)
     }
 }
 
@@ -148,14 +156,22 @@ extension Tournament {
 }
 
 extension Tournament {
-  func rotateStringArray(_ stringArray: Array<String>, _ steps: Int = 1) -> Array<String> {
+  func rotateStringArray(_ stringArray: Array<String>, _ steps: Int = 1, clockwise: Bool = false) -> Array<String> {
     var p = stringArray
     for _ in 1...steps {
-      let tmp = p[0]
-      p[0] = p[1]
-      p[1] = p[2]
-      p[2] = p[3]
-      p[3] = tmp
+      if clockwise {
+        let tmp = p[3]
+        p[3] = p[2]
+        p[2] = p[1]
+        p[1] = p[0]
+        p[0] = tmp
+      } else {
+        let tmp = p[0]
+        p[0] = p[1]
+        p[1] = p[2]
+        p[2] = p[3]
+        p[3] = tmp
+      }
     }
     return p
   }
@@ -165,12 +181,18 @@ extension Tournament {
   func windsAndPlayers(_ winds: Array<String>, _ players: Array<String>, _ item:Int) -> (Array<String>, Array<String>) {
     var w = winds
     var p = players
+    let clockwise = rotateClockwise ?? false
     if item > 0 {
       if item % 4 == 0 {
-        p = rotateStringArray(p, 2)
+        // Round boundary: the winds shift by 1 and the players must end up back in their
+        // original seat winds. Counter-clockwise needs 2 more steps (after 3 left-steps),
+        // clockwise is already in place after 3 right-steps.
+        if !clockwise {
+          p = rotateStringArray(p, 2)
+        }
         w = rotateStringArray(w, 1)
       } else {
-        p = rotateStringArray(p, 1)
+        p = rotateStringArray(p, 1, clockwise: clockwise)
       }
     }
     return (w, p)
@@ -179,7 +201,7 @@ extension Tournament {
 
 extension Tournament {
   func updateTournamentStatus() {
-    if self.scheduleItem < (self.ruleSet! == "Traditional" ? 16 : 4) {
+    if self.scheduleItem < self.scheduleLength {
       //
       // Generate the state of the tournament based on scheduleItem
       //
@@ -195,6 +217,9 @@ extension Tournament {
       // (7, (["South", "West", "North", "East"], ["Liesbeth", "Rob", "Nancy", "Carel"]))
       // (8, (["West", "North", "East", "South"], ["Nancy", "Carel", "Liesbeth", "Rob"]))
       // (9, (["West", "North", "East", "South"], ["Carel", "Liesbeth", "Rob", "Nancy"]))
+      //
+      // If rotateClockwise, the players rotate the other way within a round:
+      // scheduleItem 1: ["Carel", "Liesbeth", "Rob", "Nancy"]
       //
       // Until scheduleItem == 16, at which point the tournament is "Done".
       //

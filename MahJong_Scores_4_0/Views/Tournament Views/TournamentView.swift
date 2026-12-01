@@ -35,10 +35,19 @@ extension TournamentView: View {
 
         List {
           ForEach(tournaments) { tournament in
-            NavigationLink(tournament.title,
-                           value: tournament)
-            .padding(10)
-            .glassEffect(.clear.tint(.green).interactive(), in: .buttonBorder)
+            NavigationLink(value: tournament) {
+              // Glass is applied to the text itself so it always fits all title lines
+              Text(tournament.title)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(12)
+                .glassEffect(
+                  .regular.tint(Color(red: 0.80, green: 0.93, blue: 0.84).opacity(0.7)).interactive(),
+                  in: .rect(cornerRadius: 16)
+                )
+            }
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
             .contextMenu {
               Button {
                 Task {
@@ -62,6 +71,7 @@ extension TournamentView: View {
             }
           }
         }
+        .scrollContentBackground(.hidden)
         .toolbar {
           ToolbarItem(placement: .navigationBarLeading) {
             EditButton()
