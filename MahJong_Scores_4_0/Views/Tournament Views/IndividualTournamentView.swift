@@ -98,6 +98,7 @@ extension IndividualTournamentView: View {
           //.glassEffect(.regular.interactive())
         }
       }
+      .scrollContentBackground(.hidden)
       .sheet(isPresented: $isCompleteGameViewDisplayed) {
         if tournament.ruleSet == "Traditional" {
           CompleteTraditionalGameView(isCompleteGameViewDisplayed: .constant(true),
@@ -109,6 +110,7 @@ extension IndividualTournamentView: View {
         }
       }
     }
+    .boardBackground()
     .onAppear {
       printTournament(tournament)
       title = tournament.title

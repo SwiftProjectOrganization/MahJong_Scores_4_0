@@ -86,8 +86,10 @@ extension CompleteAmericanGameView: View {
             }
           }
         }
+        .scrollContentBackground(.hidden)
         .keyboardType(.numberPad)
        }
+      .boardBackground()
       .onAppear {
         gameWinnerName = tournament.players![0]
         gameSpName = tournament.players![1]

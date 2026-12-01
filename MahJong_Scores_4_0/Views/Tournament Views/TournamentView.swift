@@ -29,16 +29,6 @@ extension TournamentView: View {
   var body: some View {
     NavigationStack {
       ZStack {
-        // The image is an overlay so its fill size doesn't widen the layout
-        Color.clear
-          .overlay {
-            Image("Board5886")
-              .resizable()
-              .scaledToFill()
-          }
-          .clipped()
-          .ignoresSafeArea(edges: .all)
-
         List {
           ForEach(tournaments) { tournament in
             NavigationLink(value: tournament) {
@@ -103,6 +93,7 @@ extension TournamentView: View {
         }
         Spacer()
       }
+      .boardBackground()
     }
     .sheet(isPresented: $isAddingTournament) {
         AddTournamentView()
@@ -134,6 +125,23 @@ extension TournamentView: View {
         uploadErrorMessage = error.localizedDescription
         showUploadError = true
       }
+    }
+  }
+}
+
+extension View {
+  /// Faded board photo behind the view; the overlay keeps the fill size from widening the layout
+  func boardBackground() -> some View {
+    background {
+      Color.clear
+        .overlay {
+          Image("Board5886")
+            .resizable()
+            .scaledToFill()
+            .opacity(0.5)
+        }
+        .clipped()
+        .ignoresSafeArea(edges: .all)
     }
   }
 }
