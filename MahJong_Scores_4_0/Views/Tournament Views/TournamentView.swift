@@ -29,8 +29,14 @@ extension TournamentView: View {
   var body: some View {
     NavigationStack {
       ZStack {
-        Rectangle()
-          .fill(Color.blue.gradient)
+        // The image is an overlay so its fill size doesn't widen the layout
+        Color.clear
+          .overlay {
+            Image("Board5886")
+              .resizable()
+              .scaledToFill()
+          }
+          .clipped()
           .ignoresSafeArea(edges: .all)
 
         List {
