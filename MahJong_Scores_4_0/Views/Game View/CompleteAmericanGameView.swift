@@ -87,8 +87,13 @@ extension CompleteAmericanGameView: View {
           }
         }
         .scrollContentBackground(.hidden)
+        .readableOverBoard()
+        .macPanelSize()
+        #if os(iOS)
         .keyboardType(.numberPad)
+        #endif
        }
+      .macSheetSize()
       .boardBackground()
       .onAppear {
         gameWinnerName = tournament.players![0]

@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SwiftData
 
 // Data Transfer Object for Score (Codable)
 public struct ScoreDTO: Codable, Identifiable {
@@ -74,7 +75,7 @@ public struct TournamentDTO: Codable, Identifiable {
 extension Tournament {
     func toDTO() -> TournamentDTO {
         return TournamentDTO(
-            id: UUID(), // Generate new UUID for DTO
+            id: remoteID ?? UUID(), // Stable across backups once remoteID is set
             rotateClockwise: self.rotateClockwise,
             ruleSet: self.ruleSet,
             startDate: self.startDate,
@@ -101,5 +102,67 @@ extension Tournament {
             tpScores: self.tpScores?.map { ScoreDTO(id: $0.id, name: $0.name ?? "", game: $0.game ?? 0, score: $0.score ?? 0) },
             lpScores: self.lpScores?.map { ScoreDTO(id: $0.id, name: $0.name ?? "", game: $0.game ?? 0, score: $0.score ?? 0) }
         )
+    }
+}
+
+// Extension to create or update a Tournament from a TournamentDTO
+extension Tournament {
+    /// Create a new local tournament from a downloaded DTO
+    static func make(from dto: TournamentDTO, in context: ModelContext) -> Tournament {
+        let tournament = Tournament(
+            dto.fpName ?? "",
+            dto.spName ?? "",
+            dto.tpName ?? "",
+            dto.lpName ?? "",
+            dto.currentWind ?? "East",
+            dto.gameWinnerName ?? ""
+        )
+        context.insert(tournament)
+        tournament.apply(dto, in: context)
+        return tournament
+    }
+
+    /// Copy all values from the DTO, replacing (not appending to) the scores
+    func apply(_ dto: TournamentDTO, in context: ModelContext) {
+        remoteID = dto.id
+        rotateClockwise = dto.rotateClockwise
+        ruleSet = dto.ruleSet
+        startDate = dto.startDate
+        windPlayerContinuesOnWin = dto.windPlayerContinuesOnWin
+        windPlayerContinuesOnDraw = dto.windPlayerContinuesOnDraw
+        numberOfRounds = dto.numberOfRounds
+        scheduleItem = dto.scheduleItem
+        lastGame = dto.lastGame
+        fpName = dto.fpName
+        spName = dto.spName
+        tpName = dto.tpName
+        lpName = dto.lpName
+        windPlayer = dto.windPlayer
+        currentWind = dto.currentWind
+        players = dto.players
+        winds = dto.winds
+        gameWinnerName = dto.gameWinnerName
+        ptScore = dto.ptScore
+        pgScore = dto.pgScore
+        windsToPlayersInGame = dto.windsToPlayersInGame
+        playersToWindsInGame = dto.playersToWindsInGame
+
+        fpScores?.forEach { context.delete($0) }
+        spScores?.forEach { context.delete($0) }
+        tpScores?.forEach { context.delete($0) }
+        lpScores?.forEach { context.delete($0) }
+
+        fpScores = (dto.fpScores ?? []).map { s in
+            let score = FpScore(s.name, s.game, s.score); score.id = s.id; return score
+        }
+        spScores = (dto.spScores ?? []).map { s in
+            let score = SpScore(s.name, s.game, s.score); score.id = s.id; return score
+        }
+        tpScores = (dto.tpScores ?? []).map { s in
+            let score = TpScore(s.name, s.game, s.score); score.id = s.id; return score
+        }
+        lpScores = (dto.lpScores ?? []).map { s in
+            let score = LpScore(s.name, s.game, s.score); score.id = s.id; return score
+        }
     }
 }

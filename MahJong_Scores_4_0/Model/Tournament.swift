@@ -13,8 +13,11 @@ import SwiftData
 @Model
 public class Tournament {
 
+  // Stable ID shared with the backend server; nil until first upload or download
+  var remoteID: UUID?
+
   // Tournament wide settings, currently not used
-  
+
   var rotateClockwise: Bool?
   var ruleSet: String?
   var startDate: String?

@@ -99,6 +99,7 @@ extension IndividualTournamentView: View {
         }
       }
       .scrollContentBackground(.hidden)
+      .readableOverBoard()
       .sheet(isPresented: $isCompleteGameViewDisplayed) {
         if tournament.ruleSet == "Traditional" {
           CompleteTraditionalGameView(isCompleteGameViewDisplayed: .constant(true),

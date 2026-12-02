@@ -19,11 +19,8 @@
 		D43E5A002C0810D800F295B4 /* JokersPresentPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43E59FF2C0810D800F295B4 /* JokersPresentPickerView.swift */; };
 		D43E5A042C0A69FE00F295B4 /* LastTileType.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43E5A032C0A69FE00F295B4 /* LastTileType.swift */; };
 		D43E5A062C0A6A2C00F295B4 /* JokersPresentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43E5A052C0A6A2C00F295B4 /* JokersPresentType.swift */; };
+		D44988AB30C06BC900677703 /* TournamentBackup.swift in Sources */ = {isa = PBXBuildFile; fileRef = D44988AA30C06BC900677703 /* TournamentBackup.swift */; };
 		D44A271A2F353F4C00A1D9E0 /* TournamentDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = D44A27192F353F4C00A1D9E0 /* TournamentDTO.swift */; };
-		D44A27202F35402C00A1D9E0 /* SyncTournamentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D44A271F2F35402C00A1D9E0 /* SyncTournamentView.swift */; };
-		D44A27222F3545DD00A1D9E0 /* TournamentAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D44A271E2F35401300A1D9E0 /* TournamentAPIService.swift */; };
-		D44A27472F354B4300A1D9E0 /* OpenAPIRuntime in Frameworks */ = {isa = PBXBuildFile; productRef = D44A27462F354B4300A1D9E0 /* OpenAPIRuntime */; };
-		D44A274A2F354B6A00A1D9E0 /* OpenAPIURLSession in Frameworks */ = {isa = PBXBuildFile; productRef = D44A27492F354B6A00A1D9E0 /* OpenAPIURLSession */; };
 		D47C0DF02BEBF4B3004905DA /* GameGraphView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D47C0DEF2BEBF4B3004905DA /* GameGraphView.swift */; };
 		D47C0DF22BED60CE004905DA /* Score.swift in Sources */ = {isa = PBXBuildFile; fileRef = D47C0DF12BED60CE004905DA /* Score.swift */; };
 		D48C3FB62BB07DC900EE3ABE /* MahJong_Scores_4_0App.swift in Sources */ = {isa = PBXBuildFile; fileRef = D48C3FB52BB07DC900EE3ABE /* MahJong_Scores_4_0App.swift */; };
@@ -40,8 +37,6 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		D4094C2F2F3556EB003C6872 /* openapi.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = openapi.yaml; sourceTree = "<group>"; };
-		D4094C302F3556EB003C6872 /* openapi-generator-config.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = "openapi-generator-config.yaml"; sourceTree = "<group>"; };
 		D40DAD6D2BC49B020075A3BA /* PreviewData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewData.swift; sourceTree = "<group>"; };
 		D43E58972BF7A89900F295B4 /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		D43E59EF2C03C39B00F295B4 /* RuleSetType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuleSetType.swift; sourceTree = "<group>"; };
@@ -54,10 +49,8 @@
 		D43E59FF2C0810D800F295B4 /* JokersPresentPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JokersPresentPickerView.swift; sourceTree = "<group>"; };
 		D43E5A032C0A69FE00F295B4 /* LastTileType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LastTileType.swift; sourceTree = "<group>"; };
 		D43E5A052C0A6A2C00F295B4 /* JokersPresentType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JokersPresentType.swift; sourceTree = "<group>"; };
+		D44988AA30C06BC900677703 /* TournamentBackup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TournamentBackup.swift; sourceTree = "<group>"; };
 		D44A27192F353F4C00A1D9E0 /* TournamentDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TournamentDTO.swift; sourceTree = "<group>"; };
-		D44A271E2F35401300A1D9E0 /* TournamentAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TournamentAPIService.swift; sourceTree = "<group>"; };
-		D44A271F2F35402C00A1D9E0 /* SyncTournamentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncTournamentView.swift; sourceTree = "<group>"; };
-		D44A27212F35407D00A1D9E0 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		D47C0DEF2BEBF4B3004905DA /* GameGraphView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameGraphView.swift; sourceTree = "<group>"; };
 		D47C0DF12BED60CE004905DA /* Score.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Score.swift; sourceTree = "<group>"; };
 		D48C3FB22BB07DC900EE3ABE /* MahJong_Scores_4_0.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MahJong_Scores_4_0.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -79,8 +72,6 @@
 		D48C3FAF2BB07DC900EE3ABE /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				D44A274A2F354B6A00A1D9E0 /* OpenAPIURLSession in Frameworks */,
-				D44A27472F354B4300A1D9E0 /* OpenAPIRuntime in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -105,14 +96,6 @@
 			path = DTO;
 			sourceTree = "<group>";
 		};
-		D44A271B2F353F5700A1D9E0 /* API */ = {
-			isa = PBXGroup;
-			children = (
-				D44A27212F35407D00A1D9E0 /* README.md */,
-			);
-			path = API;
-			sourceTree = "<group>";
-		};
 		D47C0DEE2BEBF47D004905DA /* Game View */ = {
 			isa = PBXGroup;
 			children = (
@@ -131,7 +114,6 @@
 				D43E58972BF7A89900F295B4 /* README.md */,
 				D48C3FB42BB07DC900EE3ABE /* MahJong_Scores_4_0 */,
 				D48C3FB32BB07DC900EE3ABE /* Products */,
-				D44A271B2F353F5700A1D9E0 /* API */,
 			);
 			sourceTree = "<group>";
 		};
@@ -148,8 +130,6 @@
 			children = (
 				D4D23E6A2C0E1C310015819C /* MahJong-Scores-4_0-Info.plist */,
 				D48C3FB72BB07DC900EE3ABE /* ContentView.swift */,
-				D4094C2F2F3556EB003C6872 /* openapi.yaml */,
-				D4094C302F3556EB003C6872 /* openapi-generator-config.yaml */,
 				D48C3FE12BB07E9200EE3ABE /* Views */,
 				D48C3FE22BB07EC600EE3ABE /* Launch */,
 				D48C3FE32BB07EE000EE3ABE /* Model */,
@@ -192,7 +172,7 @@
 				D47C0DF12BED60CE004905DA /* Score.swift */,
 				D48C3FE92BB0802A00EE3ABE /* Utilities */,
 				D44A27182F353F3D00A1D9E0 /* DTO */,
-				D44A271E2F35401300A1D9E0 /* TournamentAPIService.swift */,
+				D44988AA30C06BC900677703 /* TournamentBackup.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -206,7 +186,6 @@
 				D48C3FF42BB2057200EE3ABE /* AddTournamentView.swift */,
 				D43E59F32C03D31D00F295B4 /* RuleSetPickerView.swift */,
 				D43E59F52C04B56700F295B4 /* RotateClockwisePickerView.swift */,
-				D44A271F2F35402C00A1D9E0 /* SyncTournamentView.swift */,
 			);
 			path = "Tournament Views";
 			sourceTree = "<group>";
@@ -235,10 +214,6 @@
 			buildRules = (
 			);
 			name = MahJong_Scores_4_0;
-			packageProductDependencies = (
-				D44A27462F354B4300A1D9E0 /* OpenAPIRuntime */,
-				D44A27492F354B6A00A1D9E0 /* OpenAPIURLSession */,
-			);
 			productName = MJS;
 			productReference = D48C3FB22BB07DC900EE3ABE /* MahJong_Scores_4_0.app */;
 			productType = "com.apple.product-type.application";
@@ -267,9 +242,6 @@
 			);
 			mainGroup = D48C3FA92BB07DC900EE3ABE;
 			packageReferences = (
-				D44A27452F354B4300A1D9E0 /* XCRemoteSwiftPackageReference "swift-openapi-runtime" */,
-				D44A27482F354B6A00A1D9E0 /* XCRemoteSwiftPackageReference "swift-openapi-urlsession" */,
-				D44A274B2F354BB000A1D9E0 /* XCRemoteSwiftPackageReference "swift-openapi-generator" */,
 			);
 			preferredProjectObjectVersion = 90;
 			productRefGroup = D48C3FB32BB07DC900EE3ABE /* Products */;
@@ -296,7 +268,6 @@
 		D48C3FAE2BB07DC900EE3ABE /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
-				D44A27222F3545DD00A1D9E0 /* TournamentAPIService.swift in Sources */,
 				D48C3FEB2BB0C5D100EE3ABE /* Tournament.swift in Sources */,
 				D43E5A062C0A6A2C00F295B4 /* JokersPresentType.swift in Sources */,
 				D40DAD6E2BC49B020075A3BA /* PreviewData.swift in Sources */,
@@ -306,6 +277,7 @@
 				D43E59FC2C07FF9B00F295B4 /* CompleteAmericanGameView.swift in Sources */,
 				D44A271A2F353F4C00A1D9E0 /* TournamentDTO.swift in Sources */,
 				D47C0DF22BED60CE004905DA /* Score.swift in Sources */,
+				D44988AB30C06BC900677703 /* TournamentBackup.swift in Sources */,
 				D43E59F62C04B56700F295B4 /* RotateClockwisePickerView.swift in Sources */,
 				D43E5A042C0A69FE00F295B4 /* LastTileType.swift in Sources */,
 				D48C3FF52BB2057200EE3ABE /* AddTournamentView.swift in Sources */,
@@ -313,7 +285,6 @@
 				D43E59FE2C0810BC00F295B4 /* LastTilePickerView.swift in Sources */,
 				D48C3FEF2BB1FC8300EE3ABE /* TournamentView.swift in Sources */,
 				D43E5A002C0810D800F295B4 /* JokersPresentPickerView.swift in Sources */,
-				D44A27202F35402C00A1D9E0 /* SyncTournamentView.swift in Sources */,
 				D4F490E62BBB3FF400B6F474 /* PrintTournament.swift in Sources */,
 				D4F490E22BBB2CFE00B6F474 /* DateToString.swift in Sources */,
 				D4F4905C2BB5DA5500B6F474 /* CompleteTraditionalGameView.swift in Sources */,
@@ -458,6 +429,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"MahJong_Scores_4_0/Launch/Preview Content\"";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "MahJong-Scores-4_0-Info.plist";
@@ -471,10 +444,11 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.goedman.MahJong-Scores-4-0";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -493,6 +467,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"MahJong_Scores_4_0/Launch/Preview Content\"";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "MahJong-Scores-4_0-Info.plist";
@@ -506,10 +482,11 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.goedman.MahJong-Scores-4-0";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -539,46 +516,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		D44A27452F354B4300A1D9E0 /* XCRemoteSwiftPackageReference "swift-openapi-runtime" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/apple/swift-openapi-runtime";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.9.0;
-			};
-		};
-		D44A27482F354B6A00A1D9E0 /* XCRemoteSwiftPackageReference "swift-openapi-urlsession" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/apple/swift-openapi-urlsession";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.2.0;
-			};
-		};
-		D44A274B2F354BB000A1D9E0 /* XCRemoteSwiftPackageReference "swift-openapi-generator" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/apple/swift-openapi-generator";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.10.4;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		D44A27462F354B4300A1D9E0 /* OpenAPIRuntime */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D44A27452F354B4300A1D9E0 /* XCRemoteSwiftPackageReference "swift-openapi-runtime" */;
-			productName = OpenAPIRuntime;
-		};
-		D44A27492F354B6A00A1D9E0 /* OpenAPIURLSession */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D44A27482F354B6A00A1D9E0 /* XCRemoteSwiftPackageReference "swift-openapi-urlsession" */;
-			productName = OpenAPIURLSession;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = D48C3FAA2BB07DC900EE3ABE /* Project object */;
 }

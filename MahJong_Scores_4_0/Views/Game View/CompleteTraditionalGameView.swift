@@ -66,7 +66,9 @@ extension CompleteTraditionalGameView: View {
                 .multilineTextAlignment(.trailing)
             }
         }
+        #if os(iOS)
         .keyboardType(.numberPad)
+        #endif
         ZStack {
           Rectangle()
             .fill(Color.orange.gradient)
@@ -98,6 +100,9 @@ extension CompleteTraditionalGameView: View {
         }
       }
       .scrollContentBackground(.hidden)
+      .readableOverBoard()
+      .macPanelSize()
+      .macSheetSize()
       .boardBackground()
       .onAppear {
         gameWinnerName = tournament.players![0]

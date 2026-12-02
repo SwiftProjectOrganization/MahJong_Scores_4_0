@@ -7,22 +7,21 @@
 
 import SwiftUI
 import SwiftData
+import UniformTypeIdentifiers
 
 @MainActor
 struct TournamentView {
-  @AppStorage("dirName") private var dirName = "MahjongScore"
-  @AppStorage("urlPath") private var urlPath = "http://Rob-Travel-M5.local:8081/"
-
   @State private var isAddingTournament = false
-  @State private var isShowingSyncView = false
-  @State private var tournamentToUpload: Tournament?
-  @State private var showUploadSuccess = false
-  @State private var showUploadError = false
-  @State private var uploadErrorMessage = ""
+  #if os(macOS)
+  @State private var isPickingBackupFolder = false
+  @State private var isRestoring = false
+  @State private var backupAfterPicking = false
+  @State private var showBackupAlert = false
+  @State private var backupAlertTitle = ""
+  @State private var backupAlertMessage = ""
+  #endif
   @Environment(\.modelContext) private var context
   @Query var tournaments: [Tournament]
-  
-  private let apiService = TournamentAPIService()
 }
 
 extension TournamentView: View {
@@ -45,14 +44,6 @@ extension TournamentView: View {
             .listRowBackground(Color.clear)
             .listRowSeparator(.hidden)
             .contextMenu {
-              Button {
-                Task {
-                  await uploadTournament(tournament)
-                }
-              } label: {
-                Label("Upload to Server", systemImage: "arrow.up.circle")
-              }
-              
               Button(role: .destructive) {
                 context.delete(tournament)
               } label: {
@@ -69,17 +60,26 @@ extension TournamentView: View {
         }
         .scrollContentBackground(.hidden)
         .toolbar {
+          #if os(iOS)
           ToolbarItem(placement: .navigationBarLeading) {
             EditButton()
           }
-          ToolbarItem(placement: .navigationBarTrailing) {
-            Button {
-              isShowingSyncView = true
+          #endif
+          #if os(macOS)
+          ToolbarItem(placement: .primaryAction) {
+            Menu {
+              Button("Back Up Now") { backUpNow() }
+              Button("Restore from Backup…") { isRestoring = true }
+              Button("Change Backup Folder…") {
+                backupAfterPicking = false
+                isPickingBackupFolder = true
+              }
             } label: {
-              Label("Sync", systemImage: "arrow.triangle.2.circlepath")
+              Label("Backup", systemImage: "externaldrive")
             }
           }
-          ToolbarItem(placement: .navigationBarTrailing) {
+          #endif
+          ToolbarItem(placement: .primaryAction) {
             Button {
               isAddingTournament = true
             } label: {
@@ -98,35 +98,73 @@ extension TournamentView: View {
     .sheet(isPresented: $isAddingTournament) {
         AddTournamentView()
     }
-    .sheet(isPresented: $isShowingSyncView) {
-        SyncTournamentView()
+    #if os(macOS)
+    .fileImporter(isPresented: $isPickingBackupFolder, allowedContentTypes: [.folder]) { result in
+      handleFolderPicked(result)
     }
-    .alert("Upload Successful", isPresented: $showUploadSuccess) {
+    .fileImporter(isPresented: $isRestoring, allowedContentTypes: [.json]) { result in
+      handleRestorePicked(result)
+    }
+    .alert(backupAlertTitle, isPresented: $showBackupAlert) {
       Button("OK", role: .cancel) { }
     } message: {
-      Text("Tournament uploaded to server successfully")
+      Text(backupAlertMessage)
     }
-    .alert("Upload Failed", isPresented: $showUploadError) {
-      Button("OK", role: .cancel) { }
-    } message: {
-      Text(uploadErrorMessage)
-    }
+    #endif
   }
-  
-  private func uploadTournament(_ tournament: Tournament) async {
+
+  #if os(macOS)
+  private func showBackup(_ title: String, _ message: String) {
+    backupAlertTitle = title
+    backupAlertMessage = message
+    showBackupAlert = true
+  }
+
+  /// Back up straight into the saved folder, asking for the folder first if there isn't one yet
+  private func backUpNow() {
+    guard let folder = TournamentBackup.resolvedFolder() else {
+      backupAfterPicking = true
+      isPickingBackupFolder = true
+      return
+    }
+    performBackup(to: folder)
+  }
+
+  private func performBackup(to folder: URL) {
     do {
-      let dto = tournament.toDTO()
-      _ = try await apiService.uploadTournament(dto)
-      await MainActor.run {
-        showUploadSuccess = true
-      }
+      let file = try TournamentBackup.backup(tournaments, to: folder)
+      try? context.save()
+      showBackup("Backup Successful", "Saved \(tournaments.count) tournaments to \(file.lastPathComponent)")
     } catch {
-      await MainActor.run {
-        uploadErrorMessage = error.localizedDescription
-        showUploadError = true
-      }
+      showBackup("Backup Failed", error.localizedDescription)
     }
   }
+
+  private func handleFolderPicked(_ result: Result<URL, Error>) {
+    switch result {
+    case .success(let folder):
+      do {
+        try TournamentBackup.saveFolder(folder)
+        if backupAfterPicking { performBackup(to: folder) }
+      } catch {
+        showBackup("Backup Failed", error.localizedDescription)
+      }
+    case .failure(let error):
+      showBackup("Backup Failed", error.localizedDescription)
+    }
+    backupAfterPicking = false
+  }
+
+  private func handleRestorePicked(_ result: Result<URL, Error>) {
+    do {
+      let file = try result.get()
+      let count = try TournamentBackup.restore(from: file, into: context, existing: tournaments)
+      showBackup("Restore Successful", "Restored \(count) tournaments")
+    } catch {
+      showBackup("Restore Failed", error.localizedDescription)
+    }
+  }
+  #endif
 }
 
 extension View {
@@ -143,6 +181,41 @@ extension View {
         .clipped()
         .ignoresSafeArea(edges: .all)
     }
+  }
+}
+
+extension View {
+  /// On macOS, puts a material behind the content so it stays readable over the board photo; no-op elsewhere
+  @ViewBuilder
+  func readableOverBoard() -> some View {
+    #if os(macOS)
+    self
+      .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
+      .padding()
+    #else
+    self
+    #endif
+  }
+
+  /// On macOS, sheets open at their smallest size, so give them a usable minimum; no-op elsewhere
+  @ViewBuilder
+  func macSheetSize(minWidth: CGFloat = 600, minHeight: CGFloat = 520) -> some View {
+    #if os(macOS)
+    self.frame(minWidth: minWidth, maxWidth: .infinity,
+               minHeight: minHeight, maxHeight: .infinity)
+    #else
+    self
+    #endif
+  }
+
+  /// On macOS, caps the panel size so it sits centered in a larger sheet instead of stretching to fill it; no-op elsewhere
+  @ViewBuilder
+  func macPanelSize(maxWidth: CGFloat = 520, maxHeight: CGFloat = 480) -> some View {
+    #if os(macOS)
+    self.frame(maxWidth: maxWidth, maxHeight: maxHeight)
+    #else
+    self
+    #endif
   }
 }
 
