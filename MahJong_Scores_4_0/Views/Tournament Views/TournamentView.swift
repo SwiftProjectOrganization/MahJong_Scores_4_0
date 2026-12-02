@@ -71,7 +71,9 @@ extension TournamentView: View {
       .navigationTitle("Tournaments")
     } detail: {
       if let selectedTournament {
+        // Identity per tournament so the detail is rebuilt (not reused) when the selection changes
         IndividualTournamentView(tournament: selectedTournament)
+          .id(selectedTournament.persistentModelID)
       } else {
         ContentUnavailableView("Select a tournament", systemImage: "list.bullet.rectangle")
       }
