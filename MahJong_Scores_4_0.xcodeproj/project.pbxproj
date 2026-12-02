@@ -68,6 +68,19 @@
 		D4F490E52BBB3FF400B6F474 /* PrintTournament.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintTournament.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		D4E283A630C0C0F90054D10B /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		D4E283A930C0C1020054D10B /* Platform */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Platform;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
 		D48C3FAF2BB07DC900EE3ABE /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
@@ -151,6 +164,8 @@
 			children = (
 				D48C3FE52BB07FC600EE3ABE /* Tournament Views */,
 				D47C0DEE2BEBF47D004905DA /* Game View */,
+				D4E283A630C0C0F90054D10B /* Shared */,
+				D4E283A930C0C1020054D10B /* Platform */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -212,6 +227,10 @@
 				D48C3FB02BB07DC900EE3ABE /* Resources */,
 			);
 			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				D4E283A630C0C0F90054D10B /* Shared */,
+				D4E283A930C0C1020054D10B /* Platform */,
 			);
 			name = MahJong_Scores_4_0;
 			productName = MJS;
