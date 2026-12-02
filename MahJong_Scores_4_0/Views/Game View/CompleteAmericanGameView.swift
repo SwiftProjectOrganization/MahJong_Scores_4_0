@@ -23,7 +23,6 @@ struct CompleteAmericanGameView {
   @State var lastTileSource: LastTileType = LastTileType.firstPlayer
   @Environment(\.scenePhase) private var scenePhase
   @FocusState private var focusedField
-  @Environment(\.dismiss) private var dismiss
   @Environment(\.modelContext) private var context
   var tournament: Tournament
 }
@@ -52,7 +51,7 @@ extension CompleteAmericanGameView: View {
                 Spacer()
               }
             }
-            Section("Last tile from, jokers in MahJong hand:") {
+            Section("Last tile from, jokers used:") {
               VStack {
                 LastTilePickerView(players: tournament.players!,
                                    lastTileSource: $lastTileSource)
@@ -68,13 +67,11 @@ extension CompleteAmericanGameView: View {
         .keyboardType(.numberPad)
         #endif
        }
-      .macSheetSize()
       .safeAreaInset(edge: .bottom) {
         GameActionBar(middleTitle: "Draw",
                       saveDisabled: anyFieldEmpty(),
                       onCancel: {
                         isCompleteGameViewDisplayed = false
-                        dismiss()
                       },
                       onMiddle: { draw(tournament) },
                       onSave: {
@@ -82,7 +79,6 @@ extension CompleteAmericanGameView: View {
                         save(tournament)
                       })
       }
-      .boardBackground(onMac: false)
       .onAppear {
         gameWinnerName = tournament.players![0]
         gameSpName = tournament.players![1]
@@ -125,7 +121,6 @@ extension CompleteAmericanGameView {
     }
     focusedField = false
     print(tournament)
-    dismiss()
   }
 }
 
@@ -143,7 +138,6 @@ extension CompleteAmericanGameView {
                                   tournament.players![lastTileSource.rawValue],
                                   tournament.windPlayerContinuesOnWin ?? false)
     focusedField = false
-    dismiss()
   }
 }
 

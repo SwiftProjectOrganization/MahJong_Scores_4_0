@@ -21,40 +21,44 @@ struct IndividualTournamentView {
 
 extension IndividualTournamentView: View {
   var body: some View {
-    VStack {
-      Group {
-        if horizontalSizeClass == .regular {
-          // Room to spare (iPad, Mac, unfolded iPhone Duo): graph beside the details
-          HStack(spacing: 0) {
-            detailsList(includeGraph: false)
-            List {
-              graphSection
-            }
-            .scrollContentBackground(.hidden)
-          }
-        } else {
-          detailsList(includeGraph: true)
-        }
-      }
-      .readableOverBoard()
-      .sheet(isPresented: $isCompleteGameViewDisplayed) {
+    Group {
+      if isCompleteGameViewDisplayed {
         if tournament.ruleSet == "Traditional" {
-          CompleteTraditionalGameView(isCompleteGameViewDisplayed: .constant(true),
+          CompleteTraditionalGameView(isCompleteGameViewDisplayed: $isCompleteGameViewDisplayed,
                                       tournament: tournament)
         } else {
-          CompleteAmericanGameView(isCompleteGameViewDisplayed: .constant(true),
-                                   tournament: tournament,
-                           )
+          CompleteAmericanGameView(isCompleteGameViewDisplayed: $isCompleteGameViewDisplayed,
+                                   tournament: tournament)
         }
+      } else {
+        detailsList
       }
     }
-    .boardBackground(onMac: false)
+    .animation(.default, value: isCompleteGameViewDisplayed)
+    // The sidebar already shows the board when both columns are visible
+    .modifier(CompactBoardBackground(isCompact: horizontalSizeClass == .compact))
+    .onChange(of: tournament) {
+      isCompleteGameViewDisplayed = false
+    }
     .onAppear {
       printTournament(tournament)
       title = tournament.title
     }
     .onDisappear {
       title = tournament.title
+    }
+  }
+}
+
+/// Shows the board photo only when the detail is the sole visible column
+private struct CompactBoardBackground: ViewModifier {
+  let isCompact: Bool
+
+  func body(content: Content) -> some View {
+    if isCompact {
+      content.boardBackground(onMac: false)
+    } else {
+      content
     }
   }
 }
@@ -68,15 +72,12 @@ extension IndividualTournamentView {
     }
   }
 
-  private func detailsList(includeGraph: Bool) -> some View {
+  private var detailsList: some View {
     List {
       Section("Tournament") {
         VStack {
           TournamentTitleView(tournament: tournament)
         }
-      }
-      if includeGraph {
-        graphSection
       }
       Section("Player positions") {
         HStack {
@@ -126,8 +127,11 @@ extension IndividualTournamentView {
         }
         .font(.headline)
       }
-      HStack {
-        Spacer()
+      graphSection
+    }
+    .scrollContentBackground(.hidden)
+    .safeAreaInset(edge: .bottom) {
+      GlassEffectContainer {
         Button("Game completed") {
           isCompleteGameViewDisplayed = true
         }
@@ -135,10 +139,14 @@ extension IndividualTournamentView {
         .buttonStyle(.glassProminent)
         .tint(.blue)
       }
+      .padding(.vertical, 12)
+      .padding(.horizontal, 20)
+      .glassEffect(.regular, in: .capsule)
+      .padding(.bottom, 16)
     }
-    .scrollContentBackground(.hidden)
     #if os(iOS)
     .listSectionSpacing(.compact)
+    .contentMargins(.horizontal, 8, for: .scrollContent)
     #endif
   }
 

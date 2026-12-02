@@ -2,7 +2,7 @@
 //  GameActionBar.swift
 //  MahJong_Scores_4_0
 //
-//  Floating Cancel / middle action / Save bar shared by both game sheets on every platform.
+//  Floating Cancel / middle action / Save bar shared by both game views on every platform.
 //
 
 import SwiftUI

@@ -25,6 +25,7 @@ extension TournamentView: View {
           NavigationLink(value: tournament) {
             // Glass is applied to the text itself so it always fits all title lines
             Text(tournament.title)
+              .lineLimit(nil)
               .fixedSize(horizontal: false, vertical: true)
               .frame(maxWidth: .infinity, alignment: .leading)
               .padding(12)
@@ -51,6 +52,7 @@ extension TournamentView: View {
       }
       .scrollContentBackground(.hidden)
       .boardBackground()
+      .navigationSplitViewColumnWidth(min: 280, ideal: 340, max: 480)
       .toolbar {
         #if os(iOS)
         ToolbarItem(placement: .navigationBarLeading) {
@@ -72,7 +74,6 @@ extension TournamentView: View {
         IndividualTournamentView(tournament: selectedTournament)
       } else {
         ContentUnavailableView("Select a tournament", systemImage: "list.bullet.rectangle")
-          .boardBackground()
       }
     }
     .sheet(isPresented: $isAddingTournament) {

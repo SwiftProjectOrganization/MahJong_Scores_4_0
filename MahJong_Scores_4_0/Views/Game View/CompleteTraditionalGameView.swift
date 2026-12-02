@@ -22,7 +22,6 @@ struct CompleteTraditionalGameView {
   @State private var gameLpScore: String = ""
   @Environment(\.scenePhase) private var scenePhase
   @FocusState private var focusedField
-  @Environment(\.dismiss) private var dismiss
   @Environment(\.modelContext) private var context
   var tournament: Tournament
 }
@@ -73,13 +72,11 @@ extension CompleteTraditionalGameView: View {
       .scrollContentBackground(.hidden)
       .readableOverBoard()
       .macPanelSize()
-      .macSheetSize()
       .safeAreaInset(edge: .bottom) {
         GameActionBar(middleTitle: "Rotate",
                       saveDisabled: anyFieldEmpty(),
                       onCancel: {
                         isCompleteGameViewDisplayed = false
-                        dismiss()
                       },
                       onMiddle: { rotate() },
                       onSave: {
@@ -87,7 +84,6 @@ extension CompleteTraditionalGameView: View {
                         save(tournament)
                       })
       }
-      .boardBackground(onMac: false)
       .onAppear {
         gameWinnerName = tournament.players![0]
         gameSpName = tournament.players![1]
@@ -131,7 +127,6 @@ extension CompleteTraditionalGameView {
     tournament.pgScore![gameLpName] = Int(gameLpScore)
     updateTraditionalTournamentScore(tournament)
     focusedField = false
-    dismiss()
   }
 }
 

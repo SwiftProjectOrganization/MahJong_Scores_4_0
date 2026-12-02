@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct TournamentTitleView {
-  @State var tournament: Tournament
+  var tournament: Tournament
 }
 
 extension TournamentTitleView: View {
