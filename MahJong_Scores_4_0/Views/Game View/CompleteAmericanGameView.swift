@@ -59,6 +59,7 @@ extension CompleteAmericanGameView: View {
                 JokersPresentPickerView(jokersPresent: $jokersPresent)
               }
             }
+            #if os(iOS)
             Section("Cancel or save:") {
               HStack {
                 Spacer()
@@ -84,6 +85,7 @@ extension CompleteAmericanGameView: View {
                 Spacer()
               }
             }
+            #endif
           }
         }
         .scrollContentBackground(.hidden)
@@ -94,6 +96,17 @@ extension CompleteAmericanGameView: View {
         #endif
        }
       .macSheetSize()
+      #if os(macOS)
+      .safeAreaInset(edge: .bottom) {
+        GlassEffectContainer(spacing: 16) {
+          HStack(spacing: 16) { actionButtons }
+        }
+        .padding(.vertical, 12)
+        .padding(.horizontal, 20)
+        .glassEffect(.regular, in: .capsule)
+        .padding(.bottom, 16)
+      }
+      #endif
       .boardBackground(onMac: false)
       .onAppear {
         gameWinnerName = tournament.players![0]
@@ -110,6 +123,30 @@ extension CompleteAmericanGameView: View {
 }
 
 extension CompleteAmericanGameView {
+  /// Floating button bar content used on macOS
+  @ViewBuilder
+  private var actionButtons: some View {
+    Button("Cancel", role: .cancel) {
+      isCompleteGameViewDisplayed = false
+      dismiss()
+    }
+    .buttonStyle(.glass)
+    Button("Draw") {
+      draw(tournament)
+    }
+    .buttonStyle(.glassProminent)
+    .tint(Color(red: 0.98, green: 0.78, blue: 0.60))
+    .foregroundStyle(.primary)
+    Button("Save") {
+      isCompleteGameViewDisplayed = false
+      save(tournament)
+    }
+    .disabled(anyFieldEmpty())
+    .buttonStyle(.glassProminent)
+    .tint(Color(red: 0.62, green: 0.78, blue: 0.95))
+    .foregroundStyle(.primary)
+  }
+
   func anyFieldEmpty() -> Bool {
     let namesEmpty = gameWinnerName.isEmpty
     let scoresEmpty = gameWinnerScore.isEmpty

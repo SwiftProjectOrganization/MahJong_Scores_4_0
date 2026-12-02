@@ -69,6 +69,7 @@ extension CompleteTraditionalGameView: View {
         #if os(iOS)
         .keyboardType(.numberPad)
         #endif
+        #if os(iOS)
         ZStack {
           Rectangle()
             .fill(Color(red: 1.0, green: 0.87, blue: 0.75).gradient)
@@ -100,11 +101,23 @@ extension CompleteTraditionalGameView: View {
             }
           }
         }
+        #endif
       }
       .scrollContentBackground(.hidden)
       .readableOverBoard()
       .macPanelSize()
       .macSheetSize()
+      #if os(macOS)
+      .safeAreaInset(edge: .bottom) {
+        GlassEffectContainer(spacing: 16) {
+          HStack(spacing: 16) { actionButtons }
+        }
+        .padding(.vertical, 12)
+        .padding(.horizontal, 20)
+        .glassEffect(.regular, in: .capsule)
+        .padding(.bottom, 16)
+      }
+      #endif
       .boardBackground(onMac: false)
       .onAppear {
         gameWinnerName = tournament.players![0]
@@ -121,6 +134,30 @@ extension CompleteTraditionalGameView: View {
 }
 
 extension CompleteTraditionalGameView {
+  /// Floating button bar content used on macOS
+  @ViewBuilder
+  private var actionButtons: some View {
+    Button("Cancel", role: .cancel) {
+      isCompleteGameViewDisplayed = false
+      dismiss()
+    }
+    .buttonStyle(.glass)
+    Button("Rotate") {
+      rotate()
+    }
+    .buttonStyle(.glassProminent)
+    .tint(Color(red: 0.98, green: 0.78, blue: 0.60))
+    .foregroundStyle(.primary)
+    Button("Save") {
+      isCompleteGameViewDisplayed = false
+      save(tournament)
+    }
+    .disabled(anyFieldEmpty())
+    .buttonStyle(.glassProminent)
+    .tint(Color(red: 0.62, green: 0.78, blue: 0.95))
+    .foregroundStyle(.primary)
+  }
+
   func anyFieldEmpty() -> Bool {
     let namesEmpty = gameWinnerName.isEmpty || gameSpName.isEmpty || gameTpName.isEmpty || gameLpName.isEmpty
     let scoresEmpty = gameWinnerScore.isEmpty || gameSpScore.isEmpty || gameTpScore.isEmpty || gameLpScore.isEmpty
