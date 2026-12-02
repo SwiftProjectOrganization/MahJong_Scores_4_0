@@ -94,7 +94,7 @@ extension CompleteAmericanGameView: View {
         #endif
        }
       .macSheetSize()
-      .boardBackground()
+      .boardBackground(onMac: false)
       .onAppear {
         gameWinnerName = tournament.players![0]
         gameSpName = tournament.players![1]

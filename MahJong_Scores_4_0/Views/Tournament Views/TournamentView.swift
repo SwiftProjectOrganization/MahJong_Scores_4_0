@@ -168,8 +168,22 @@ extension TournamentView: View {
 }
 
 extension View {
-  /// Faded board photo behind the view; the overlay keeps the fill size from widening the layout
-  func boardBackground() -> some View {
+  /// Faded board photo behind the view; the overlay keeps the fill size from widening the layout.
+  /// Pass `onMac: false` to leave the background off on macOS.
+  @ViewBuilder
+  func boardBackground(onMac: Bool = true) -> some View {
+    #if os(macOS)
+    if onMac {
+      boardPhotoBackground()
+    } else {
+      self
+    }
+    #else
+    boardPhotoBackground()
+    #endif
+  }
+
+  private func boardPhotoBackground() -> some View {
     background {
       Color.clear
         .overlay {
@@ -185,12 +199,11 @@ extension View {
 }
 
 extension View {
-  /// On macOS, puts a material behind the content so it stays readable over the board photo; no-op elsewhere
+  /// On macOS, pads the content inside the window; no-op elsewhere
   @ViewBuilder
   func readableOverBoard() -> some View {
     #if os(macOS)
     self
-      .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
       .padding()
     #else
     self

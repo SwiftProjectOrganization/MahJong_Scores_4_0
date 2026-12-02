@@ -36,7 +36,7 @@ extension CompleteTraditionalGameView: View {
             Text("Press `Rotate` until the game winner is on the top line. Then enter game scores and press `Save`.")
               .font(.title2)
               .padding()
-              .glassEffect(.clear.tint(.blue).interactive(), in: .rect)
+              .glassEffect(.clear.tint(Color(red: 0.78, green: 0.87, blue: 0.97).opacity(0.7)).interactive(), in: .rect)
           }
         }
           Section {
@@ -71,7 +71,7 @@ extension CompleteTraditionalGameView: View {
         #endif
         ZStack {
           Rectangle()
-            .fill(Color.orange.gradient)
+            .fill(Color(red: 1.0, green: 0.87, blue: 0.75).gradient)
           Section {
             HStack {
               Spacer()
@@ -85,7 +85,8 @@ extension CompleteTraditionalGameView: View {
                 rotate()
               }
               .buttonStyle(.glassProminent)
-              .tint(.orange)
+              .tint(Color(red: 0.98, green: 0.78, blue: 0.60))
+              .foregroundStyle(.primary)
               Spacer()
               Button("Save") {
                 isCompleteGameViewDisplayed = false
@@ -93,7 +94,8 @@ extension CompleteTraditionalGameView: View {
               }
               .disabled(anyFieldEmpty())
               .buttonStyle(.glassProminent)
-              .tint(.blue)
+              .tint(Color(red: 0.62, green: 0.78, blue: 0.95))
+              .foregroundStyle(.primary)
               Spacer()
             }
           }
@@ -103,7 +105,7 @@ extension CompleteTraditionalGameView: View {
       .readableOverBoard()
       .macPanelSize()
       .macSheetSize()
-      .boardBackground()
+      .boardBackground(onMac: false)
       .onAppear {
         gameWinnerName = tournament.players![0]
         gameSpName = tournament.players![1]

@@ -25,7 +25,6 @@ extension IndividualTournamentView: View {
         Section("Tournament") {
           VStack {
             TournamentTitleView(tournament: tournament)
-            Spacer()
           }
         }
         Section("Graph") {
@@ -99,6 +98,9 @@ extension IndividualTournamentView: View {
         }
       }
       .scrollContentBackground(.hidden)
+      #if os(iOS)
+      .listSectionSpacing(.compact)
+      #endif
       .readableOverBoard()
       .sheet(isPresented: $isCompleteGameViewDisplayed) {
         if tournament.ruleSet == "Traditional" {
@@ -111,7 +113,7 @@ extension IndividualTournamentView: View {
         }
       }
     }
-    .boardBackground()
+    .boardBackground(onMac: false)
     .onAppear {
       printTournament(tournament)
       title = tournament.title
